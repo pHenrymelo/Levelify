@@ -1,4 +1,5 @@
 class AuthController < ApplicationController
+  skip_before_action :authenticate_user!, only: [ :create ]
   def login
     result = Auth::LoginService.call(
       email: params[:email],
